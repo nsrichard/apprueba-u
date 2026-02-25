@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>Approbar U - Simulador de examen</title>
+    <link rel="stylesheet" href="./css/framework7.ios.min.css">
+    <link rel="stylesheet" href="./css/framework7.ios.colors.min.css">
+    <link rel="stylesheet" href="./css/ionicons.min.css">
+    <link rel="stylesheet" href="./css/style.css" type="text/css" />
+    <link rel="stylesheet" href="./css/alertify.core.css" type="text/css" />
+    <link rel="stylesheet" href="./css/alertify.bootstrap.css" type="text/css" />
+    <link rel="stylesheet" href="./css/my-app.css">
+    <link rel="shortcut icon" href="./img/favicon.ico" />
+  </head>
+  <body>
+
+    <div class="statusbar-overlay"></div>
+
+    <div class="panel panel-right panel-reveal">
+        
+      rigth
+      
+    </div>
+
+    <div class="views">
+
+      <div class="panel-overlay"></div>
+
+      <div class="panel panel-left panel-cover">
+
+        <div class="logo-home"></div>
+
+        <div class="list-block replacemenu">
+          <ul>
+            <li><a data-view=".view-main" href="content/home.html" class="item-link close-panel">
+                <div class="item-content">
+                  <div class="item-media"><i class="icon ion-home"></i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Inicio</div>
+                  </div>
+                </div></a></li>
+            <li><a data-view=".view-main" href="content/simulador.html" class="item-link close-panel">
+                <div class="item-content">
+                  <div class="item-media"><i class="icon ion-monitor"></i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Simulador</div>
+                  </div>
+                </div></a></li>
+            <li><a data-view=".view-main" href="content/acercade.html" class="item-link close-panel">
+                <div class="item-content">
+                  <div class="item-media"><i class="icon ion-information-circled"></i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Acerca de</div>
+                  </div>
+                </div></a></li>
+          </ul>
+        </div>
+
+
+      </div>
+
+      <div class="view view-main navbar-through">
+        <div class="navbar">
+          <div class="navbar-inner">
+            <div class="center sliding">Approbar U</div>
+            <div class="right">
+              <a href="#" data-panel="left" class="open-panel icon-only"><i class="icon icon-bars"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- Pages-->
+        <div class="pages">
+          <div data-page="index-1" class="page">
+            <div class="page-content">
+              <div class="center">
+                <div class="content-block-inner">
+                  <p class="center"><img class="gallery" src="image/home.png" alt=""></p>
+                  <p>"Approbar U" es un simulador de examenes para la preparación de los postulantes a las diferentes carreras de la Universidad.</p>
+                  <p>El banco de preguntas utilizado para el desarrollo de esta aplicación es una recopilación de diferentes fuentes que son de dominio público. Por tanto los desarrolladores no se responsabilizan por la veracidad de las preguntas y/o respuestas.</p>
+                  <p>Agradeceremos en nombre de toda la comunidad estudiantil cualquier corrección o material que nos hagan llegar, con el fin de mejorar esta herramienta y contribuir en pro de los estudiantes que postulan a la principal casa de estudios de la ciudad de Sucre.</p>
+                  <p><b>Team Replace</b></p>
+                  <p>
+                    Richard Cuizara <br>
+                    Rodrigo Ríos <br>
+                    Eduardo Fernandez
+                  </p>
+                  <p>info@rplc.us</p>
+                  <br>
+                  <a href="content/simulador.html" class="button active">Comenzar con el simulador</a>
+                  <br>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="popup tablet-fullscreen popup-simulador">
+
+      <div class="navbar">
+        <div class="navbar-inner">
+          <div class="left">
+          </div>
+          <div class="center sliding">EXAMEN:&nbsp;<span id="titulo-simulador"></span></div>
+          <div class="right"></div>
+        </div>
+      </div>
+
+      <div class="content-block">
+
+        <div class="block-app">
+
+          <div class="left">
+              <div class="tiempo center">
+                <span class="label-tiempo">TIEMPO</span>
+                <p class="time">
+                  <span id="hour">00</span>:
+                  <span id="minute">00</span>:
+                  <span id="second">00</span>
+                </p>
+              </div>
+          </div>
+
+          <div class="right">
+              <div class="list-block" style="margin:0 auto; width: 100%">
+                <div class="item-content">
+                  <div class="item-inner">
+                    <div class="item-title label" style="width:50%;">Mostrar respuestas</div>
+                    <div class="item-input" style="width:50%;">
+                      <label class="label-switch">
+                        <input type="checkbox" name="mostrar-respuestas" id="mostrar-respuestas" value="yes">
+                        <div class="checkbox"></div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+          <div class="clear"></div>
+
+        </div>
+        
+        <p style="display:none" class="DOCUMENTO ParaOverride-1 titulo-simulador"><span class="Estilos-12 CharOverride-1" id="titulo-area">Área</span></p>
+
+        <p><span class="TITULOO" id="num-pregunta">Pregunta Nº</span></p>
+
+        <div id="pregunta" class="ecxmsonormal ParaOverride-7 pregunta-simulador"></div>
+
+        <div id="respuestas">
+          <div class="list-block">
+            <ul>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+              <li>
+                <label class="label-radio item-content">
+                  <input type="radio" name="opcion">
+                  <div class="item-inner">
+                    <div class="item-title"></div>
+                  </div>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="botones">
+          <br><br>
+          <div class="btn-izq">
+            <p class="buttons-row">
+              <a href="#" class="button button-fill button-raised color-green" id="atras">Atrás</a>
+            </p>
+          </div>
+          <div class="btn-der">
+            <p class="buttons-row">
+              <a href="#" class="button button-fill button-raised color-green" id="siguiente">Siguiente</a>
+            </p>
+          </div>
+
+          <div class="clear"></div>
+
+          <h4 id="materia-1-titulo">materia</h4>
+          <div class="buttons-row" id="materia-1">
+              <a href="javascript:;" class="preg-status button color-gray" >1</a>
+              <a href="javascript:;" class="preg-status button color-gray" >2</a>
+              <a href="javascript:;" class="preg-status button color-gray" >3</a>
+              <a href="javascript:;" class="preg-status button color-gray" >4</a>
+              <a href="javascript:;" class="preg-status button color-gray" >5</a>
+              <a href="javascript:;" class="preg-status button color-gray" >6</a>
+              <a href="javascript:;" class="preg-status button color-gray" >7</a>
+              <a href="javascript:;" class="preg-status button color-gray" >8</a>
+              <a href="javascript:;" class="preg-status button color-gray" >9</a>
+              <a href="javascript:;" class="preg-status button color-gray" >10</a>
+          </div>
+
+          <h4 id="materia-2-titulo">materia</h4>
+          <div class="buttons-row" id="materia-1">
+              <a href="javascript:;" class="preg-status button color-gray" >11</a>
+              <a href="javascript:;" class="preg-status button color-gray" >12</a>
+              <a href="javascript:;" class="preg-status button color-gray" >13</a>
+              <a href="javascript:;" class="preg-status button color-gray" >14</a>
+              <a href="javascript:;" class="preg-status button color-gray" >15</a>
+              <a href="javascript:;" class="preg-status button color-gray" >16</a>
+              <a href="javascript:;" class="preg-status button color-gray" >17</a>
+              <a href="javascript:;" class="preg-status button color-gray" >18</a>
+              <a href="javascript:;" class="preg-status button color-gray" >19</a>
+              <a href="javascript:;" class="preg-status button color-gray" >20</a>
+          </div>
+
+          <h4 id="materia-3-titulo">materia</h4>
+          <div class="buttons-row" id="materia-1">
+              <a href="javascript:;" class="preg-status button color-gray" >21</a>
+              <a href="javascript:;" class="preg-status button color-gray" >22</a>
+              <a href="javascript:;" class="preg-status button color-gray" >23</a>
+              <a href="javascript:;" class="preg-status button color-gray" >24</a>
+              <a href="javascript:;" class="preg-status button color-gray" >25</a>
+              <a href="javascript:;" class="preg-status button color-gray" >26</a>
+              <a href="javascript:;" class="preg-status button color-gray" >27</a>
+              <a href="javascript:;" class="preg-status button color-gray" >28</a>
+              <a href="javascript:;" class="preg-status button color-gray" >29</a>
+              <a href="javascript:;" class="preg-status button color-gray" >30</a>
+          </div>
+
+          <h4 id="materia-4-titulo">materia</h4>
+          <div class="buttons-row" id="materia-1">
+              <a href="javascript:;" class="preg-status button color-gray" >31</a>
+              <a href="javascript:;" class="preg-status button color-gray" >32</a>
+              <a href="javascript:;" class="preg-status button color-gray" >33</a>
+              <a href="javascript:;" class="preg-status button color-gray" >34</a>
+              <a href="javascript:;" class="preg-status button color-gray" >35</a>
+              <a href="javascript:;" class="preg-status button color-gray" >36</a>
+              <a href="javascript:;" class="preg-status button color-gray" >37</a>
+              <a href="javascript:;" class="preg-status button color-gray" >38</a>
+              <a href="javascript:;" class="preg-status button color-gray" >39</a>
+              <a href="javascript:;" class="preg-status button color-gray" >40</a>
+          </div>
+
+          <h4 id="materia-5-titulo">materia</h4>
+          <div class="buttons-row" id="materia-1">
+              <a href="javascript:;" class="preg-status button color-gray" >41</a>
+              <a href="javascript:;" class="preg-status button color-gray" >42</a>
+              <a href="javascript:;" class="preg-status button color-gray" >43</a>
+              <a href="javascript:;" class="preg-status button color-gray" >44</a>
+              <a href="javascript:;" class="preg-status button color-gray" >45</a>
+              <a href="javascript:;" class="preg-status button color-gray" >46</a>
+              <a href="javascript:;" class="preg-status button color-gray" >47</a>
+              <a href="javascript:;" class="preg-status button color-gray" >48</a>
+              <a href="javascript:;" class="preg-status button color-gray" >49</a>
+              <a href="javascript:;" class="preg-status button color-gray" >50</a>
+          </div>
+
+            <br>
+          <p><a href="#" class="button button-fill color-blue" id="terminar">Finalizar examen</a></p>
+
+        </div>
+        
+      </div>
+
+    </div>
+
+    <div class="popup tablet-fullscreen popup-load">
+      <div class="loader-img">
+        <span style="width:42px; height:42px" class="preloader"></span>
+      </div>
+    </div>
+
+    <div class="loader-all">
+      <span style="width:42px; height:42px" class="preloader"></span>
+    </div>
+
+    <script type="text/javascript" src="./cordova.js"></script>
+    <script type="text/javascript" src="./cordova_plugins.js"></script>
+    <script type="text/javascript" src="./js/framework7.min.js"></script>
+    <script type="text/javascript" src="./js/jquery.min.js"></script>
+    <script type="text/javascript" src="./js/alertify.min.js"></script>
+    <script type="text/javascript" src="./js/my-app.js"></script>
+    <script type="text/javascript" src="./js/index.js"></script>
+  </body>
+</html>
